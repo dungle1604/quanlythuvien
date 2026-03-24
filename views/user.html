@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Người Dùng - Thư Viện</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="header">
+        <h1>Người Dùng</h1>
+        <div class="user-actions">
+            <button class="btn btn-danger" onclick="deleteAccount()">Xóa tài khoản</button>
+            <a href="/logout" class="logout-btn">Đăng xuất</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div id="alert" style="display: none;"></div>
+        
+        <div class="section">
+            <h2>Tìm Kiếm Sách</h2>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Tìm kiếm sách...">
+                <button class="btn" onclick="searchBooks()">Tìm kiếm</button>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Danh Sách Sách</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tiêu Đề</th>
+                        <th>Tác Giả</th>
+                        <th>Thể Loại</th>
+                        <th>Số Lượng</th>
+                        <th>Còn Lại</th>
+                        <th>Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody id="booksTableBody"></tbody>
+            </table>
+        </div>
+        
+        <div class="section">
+            <h2>Yêu Cầu Mượn Sách</h2>
+            <div id="requestsContainer"></div>
+        </div>
+    </div>
+    
+    <script>
+        
+        history.pushState(null, document.title, location.href);
+        window.addEventListener('popstate', function (event) {
+            history.pushState(null, document.title, location.href);
+        });
+    </script>
+    <script src="/js/user.js"></script>
+</body>
+</html>

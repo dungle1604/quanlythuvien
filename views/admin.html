@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Trị Viên - Thư Viện</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="header">
+        <h1>Quản Trị Viên</h1>
+        <a href="/logout" class="logout-btn">Đăng xuất</a>
+    </div>
+    
+    <div class="container">
+        <div id="alert" style="display: none;"></div>
+        
+        <div class="section">
+            <h2>Quản Lý Sách</h2>
+            
+            <h3>Thêm Sách</h3>
+            <form id="addBookForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tiêu Đề Sách</label>
+                        <input type="text" id="title" placeholder="Tiêu đề sách" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Tác Giả</label>
+                        <input type="text" id="author" placeholder="Tác giả" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Thể Loại</label>
+                        <input type="text" id="category" placeholder="Thể loại" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Số Lượng</label>
+                        <input type="number" id="quantity" placeholder="Số lượng" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn">Thêm Sách</button>
+            </form>
+            
+            <div id="editFormContainer" style="display: none;"></div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tiêu Đề</th>
+                        <th>Tác Giả</th>
+                        <th>Thể Loại</th>
+                        <th>Số Lượng</th>
+                        <th>Còn Lại</th>
+                        <th>Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody id="booksTableBody"></tbody>
+            </table>
+        </div>
+        
+        <div class="section">
+            <h2>Yêu Cầu Mượn Sách</h2>
+            <table id="requestsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Người Dùng</th>
+                        <th>Sách</th>
+                        <th>Ngày Yêu Cầu</th>
+                        <th>Trạng Thái</th>
+                        <th>Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+    
+    <script>
+        
+        history.pushState(null, document.title, location.href);
+        window.addEventListener('popstate', function (event) {
+            history.pushState(null, document.title, location.href);
+        });
+    </script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>
