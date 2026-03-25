@@ -88,7 +88,7 @@ app.get('/user', (req, res) => {
     res.sendFile(path.join(__dirname, 'views', 'user.html'));
 });
 
-// API Routes
+
 const authRoutes = require('./routes/auth');
 const adminRoutes = require('./routes/admin');
 const userRoutes = require('./routes/user');
@@ -97,7 +97,6 @@ app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/user', userRoutes);
 
-// Logout
 app.get('/logout', (req, res) => {
     req.session.destroy();
     res.redirect('/login');

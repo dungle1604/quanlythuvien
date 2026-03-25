@@ -41,7 +41,7 @@
 npm start
 ```
 
-Mở trình duyệt truy cập `http://localhost:3000` hoặc cổng thiết lập trong `server.js`.
+Mở trình duyệt truy cập `http://localhost:3004` hoặc cổng thiết lập trong `server.js`.
 
 ## Chức năng chính
 
